@@ -6,9 +6,21 @@
 <title>Grêmio Djamila Ribeiro · Início</title>
 <meta name="description" content="O grêmio estudantil do IFMG campus Itabirito: avisos, jogos, agenda, monitorias e um canal aberto para relatos.">
 <meta name="theme-color" content="#1A141A">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Caveat:wght@500;600&family=Mrs+Saint+Delafield&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&text=%E5%A4%9C&display=swap">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Grêmio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://qhzpbsnwyvrrezesyrsq.supabase.co" crossorigin>
+<link rel="preload" href="fonts/mrs-saint-delafield-1de219.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pinyon-script-cfbbdd.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-dab710.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/djamila-recorte.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="fontes.css">
 <link rel="stylesheet" href="publico.css">
 </head>
 <body data-fx="calmo">
@@ -18,13 +30,13 @@
   <button type="button" id="avisoX" aria-label="Fechar o aviso">Fechar</button>
 </div>
 <header class="topo">
-  <span class="marca"><i class="kanji" aria-hidden="true">夜</i><span>Grêmio<small>Djamila Ribeiro</small></span></span>
+  <span class="marca"><i class="kanji" aria-hidden="true"></i><span>Grêmio<small>Djamila Ribeiro</small></span></span>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="tr" aria-hidden="true"></span>Menu</button>
 </header>
 <div class="vel" id="vel"></div>
 <div class="shell">
   <nav class="menu" id="menu" aria-label="Seções do site">
-    <span class="marca"><i class="kanji" aria-hidden="true">夜</i><span>Grêmio<small>Djamila Ribeiro</small></span></span>
+    <span class="marca"><i class="kanji" aria-hidden="true"></i><span>Grêmio<small>Djamila Ribeiro</small></span></span>
     <a href="#/" data-r="inicio">Início</a>
     <a href="#/campeonatos" data-r="campeonatos">Campeonatos</a>
     <a href="#/ifdelas" data-r="ifdelas">IF Delas</a>
@@ -39,7 +51,7 @@
     <div class="hrow"><span>Feito por Sebastião</span><span data-hoje></span></div>
     <p class="hvoz" role="img" aria-label="Todas as vozes"><i><b class="hvt">T</b>odas as</i><i>vozes</i></p>
     <!-- LOCAL DA FOTO: salve o recorte (PNG/WebP com fundo transparente) como img/djamila-recorte.png -->
-    <div class="hslot"><span class="ph" aria-hidden="true"><b>Foto da Djamila</b><small>img/djamila-recorte.png</small></span><img class="hfoto" src="img/djamila-recorte.png" alt="Djamila Ribeiro" fetchpriority="high" onload="this.parentNode.classList.add('ok')" onerror="this.style.display='none'"></div>
+    <div class="hslot"><span class="ph" aria-hidden="true"><b>Foto da Djamila</b><small>img/djamila-recorte.png</small></span><picture><source srcset="img/djamila-recorte.webp" type="image/webp"><img class="hfoto" src="img/djamila-recorte.png" alt="Djamila Ribeiro" fetchpriority="high" onload="this.closest('.hslot').classList.add('ok')" onerror="this.style.display='none'"></picture></div>
     <div class="hl">
       <p class="hlead">Tudo que o grêmio está fazendo sai primeiro aqui, do aviso de última hora ao placar do interclasse. E se alguma coisa no campus não estiver certa, este também é o <em class="risco">lugar de contar</em>.</p>
       <div class="hcta">
@@ -143,7 +155,7 @@
 
     <!-- 7. Rodapé de jornal -->
     <footer class="c-rodape">
-      <div class="c-rodape-marca"><span class="marca"><i class="kanji" aria-hidden="true">夜</i><span>Grêmio<small>Djamila Ribeiro</small></span></span><p>Grêmio estudantil do IFMG, campus Itabirito.<br>Feito por estudantes, para estudantes.</p></div>
+      <div class="c-rodape-marca"><span class="marca"><i class="kanji" aria-hidden="true"></i><span>Grêmio<small>Djamila Ribeiro</small></span></span><p>Grêmio estudantil do IFMG, campus Itabirito.<br>Feito por estudantes, para estudantes.</p></div>
       <div><h3>Fale com a gente</h3><p><a href="#/relato">Fazer um relato ou sugestão</a><br>Por enquanto, o contato é por aqui.</p></div>
       <div><h3>Seções</h3><p><a href="#/agenda">Agenda</a> · <a href="#/campeonatos">Campeonatos</a> · <a href="#/monitorias">Monitorias</a> · <a href="#/achados">Achados e perdidos</a> · <a href="#/ifdelas">IF Delas</a></p></div>
     </footer>
@@ -154,11 +166,11 @@
 </nav>
 <dialog id="leitor" class="cut" aria-label="Post"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js"></script>
-<script src="esporte.js"></script>
-<script src="secoes.js"></script>
-<script src="app.js"></script>
-<script src="efeitos.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="config.js"></script>
+<script defer src="esporte.js"></script>
+<script defer src="secoes.js"></script>
+<script defer src="app.js"></script>
+<script defer src="efeitos.js"></script>
 </body>
 </html>

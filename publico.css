@@ -21,7 +21,7 @@
   --risco1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6.5c30-2.4 64-3.6 98-3.2 33 .3 64 1.7 98 3.6' fill='none' stroke='%23F4B315' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 *,*::before,*::after{box-sizing:border-box}
-html{color-scheme:dark;scroll-padding-top:80px;scrollbar-color:var(--terra) transparent;scroll-behavior:smooth}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:80px;scrollbar-color:var(--terra) transparent;scroll-behavior:smooth}
 body{margin:0;color:var(--marfim);font:400 1rem/1.62 var(--corpo);-webkit-font-smoothing:antialiased;background:var(--noite);overflow-x:hidden;font-feature-settings:"ss01"}
 /* grão de papel por cima de tudo, bem leve */
 body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--grain);opacity:.06;mix-blend-mode:soft-light}
@@ -46,8 +46,8 @@ img{max-width:100%}
 .marca{display:flex;align-items:center;gap:11px;font:400 1.4rem/1 var(--serif);color:var(--marfim);letter-spacing:.005em}
 .marca small{display:block;margin-top:2px;font:italic 400 .86rem/1.1 var(--ital);color:var(--nevoa);letter-spacing:0}
 .marca:hover .hex{rotate:60deg}
-/* marca: o hexágono deu lugar ao kanji 夜 (noite), carimbado em dourado */
-.kanji{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;font:800 1.45rem/1 'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif;font-style:normal;color:var(--ouro);translate:0 -1px;transition:rotate .7s var(--ease),color .3s}
+/* marca: o punho erguido (luta antirracista), carimbado em dourado; desenho em img/punho.svg */
+.kanji{display:inline-block;flex:none;width:24px;height:30px;font-style:normal;color:var(--ouro);background:currentColor;-webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='4 3.5 24 32' fill='%23F4B315'><mask id='pm'><g fill='%23fff'><rect x='6' y='6.4' width='5.4' height='13' rx='2.6'/><rect x='11' y='4.2' width='5.4' height='14' rx='2.6'/><rect x='16' y='4.8' width='5.4' height='14' rx='2.6'/><rect x='21' y='6.6' width='5' height='13' rx='2.5'/><path d='M6 14h20v8.2c0 3-1.3 5.2-3.2 6.4V40H10.6V28.4C7.8 27 6 24.6 6 21.6z'/></g><g fill='none' stroke='%23000' stroke-width='.9' stroke-linecap='round'><path d='M11.2 9.2v6M16.2 7.4v7.2M21.2 8.8v6'/><path d='M5 15.1h13.7c1.7 0 2.9 1.1 2.9 2.6s-1.2 2.6-2.9 2.6H9.6'/></g></mask><rect x='4' y='3' width='24' height='33' mask='url(%23pm)'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='4 3.5 24 32' fill='%23F4B315'><mask id='pm'><g fill='%23fff'><rect x='6' y='6.4' width='5.4' height='13' rx='2.6'/><rect x='11' y='4.2' width='5.4' height='14' rx='2.6'/><rect x='16' y='4.8' width='5.4' height='14' rx='2.6'/><rect x='21' y='6.6' width='5' height='13' rx='2.5'/><path d='M6 14h20v8.2c0 3-1.3 5.2-3.2 6.4V40H10.6V28.4C7.8 27 6 24.6 6 21.6z'/></g><g fill='none' stroke='%23000' stroke-width='.9' stroke-linecap='round'><path d='M11.2 9.2v6M16.2 7.4v7.2M21.2 8.8v6'/><path d='M5 15.1h13.7c1.7 0 2.9 1.1 2.9 2.6s-1.2 2.6-2.9 2.6H9.6'/></g></mask><rect x='4' y='3' width='24' height='33' mask='url(%23pm)'/></svg>") center/contain no-repeat;translate:0 -2px;transform-origin:50% 85%;transition:rotate .7s var(--ease),color .3s}
 .marca:hover .kanji{rotate:-8deg;color:#FFD25A}
 
 /* aviso: tira de fita amarela colada no topo */
@@ -77,7 +77,7 @@ img{max-width:100%}
 /* ===== hero ===== */
 .hero{order:1;position:relative;min-height:min(92svh,860px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:auto 1fr auto auto;gap:0 24px;padding:22px var(--pad) 40px;overflow:hidden}
 .hrow{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--fio2);font:italic 400 1rem/1.3 var(--ital);color:var(--areia)}
-.hvoz{grid-column:1/-1;grid-row:2;align-self:center;position:relative;z-index:1;margin:clamp(18px,4vh,48px) 0 0;display:grid;justify-items:start;white-space:nowrap;user-select:none;
+.hvoz{grid-column:1/-1;grid-row:2;align-self:center;position:relative;z-index:1;margin:clamp(18px,4vh,48px) 0 0;display:grid;justify-items:start;white-space:nowrap;-webkit-user-select:none;user-select:none;
   font-family:var(--titulo);font-style:normal;font-weight:400;font-synthesis:none;font-size:min(17vw,36svh);line-height:.6;letter-spacing:0;color:var(--ouro-t);
   translate:calc(var(--px,0)*-6px) calc(min(var(--sy,0),900)*.22px)}
 .hvoz i{display:block;font-style:inherit;padding:0 .14em .14em 0;margin-bottom:-.14em}
@@ -795,7 +795,7 @@ button.arv-j:hover{box-shadow:inset 0 0 0 1px var(--fio2),0 10px 30px -12px rgba
 .s-prot dl>div{padding:16px 20px;display:grid;gap:4px;min-width:0}
 .s-prot dl>div+div{border-left:1.5px dashed rgba(244,179,21,.45)}
 .s-prot dt{font:500 .8rem var(--corpo);letter-spacing:.08em;text-transform:uppercase;color:var(--areia)}
-.s-prot dd{margin:0;font:400 clamp(1.3rem,3vw,1.75rem)/1.15 var(--serif);color:var(--ouro);letter-spacing:.04em;overflow-wrap:anywhere;user-select:all}
+.s-prot dd{margin:0;font:400 clamp(1.3rem,3vw,1.75rem)/1.15 var(--serif);color:var(--ouro);letter-spacing:.04em;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .s-prot-acoes{display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap;margin-top:6px}
 
 /* acompanhar: duas linhas de código e a conversa como cartas trocadas */
