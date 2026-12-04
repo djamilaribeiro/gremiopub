@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grêmio Djamila Ribeiro · Início</title>
+<meta name="description" content="O grêmio estudantil do IFMG campus Itabirito: avisos, jogos, agenda, monitorias e um canal aberto para relatos.">
+<meta name="theme-color" content="#1A141A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Caveat:wght@500;600&family=Mrs+Saint+Delafield&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&text=%E5%A4%9C&display=swap">
+<link rel="stylesheet" href="publico.css">
+</head>
+<body data-fx="calmo">
+<a class="skip" href="#feed">Pular para o conteúdo</a>
+<div class="aviso" id="aviso" hidden>
+  <p><span class="aviso-rot">Aviso</span> <b id="avisoTit"></b> <span id="avisoTxt"></span></p>
+  <button type="button" id="avisoX" aria-label="Fechar o aviso">Fechar</button>
+</div>
+<header class="topo">
+  <span class="marca"><i class="kanji" aria-hidden="true">夜</i><span>Grêmio<small>Djamila Ribeiro</small></span></span>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="tr" aria-hidden="true"></span>Menu</button>
+</header>
+<div class="vel" id="vel"></div>
+<div class="shell">
+  <nav class="menu" id="menu" aria-label="Seções do site">
+    <span class="marca"><i class="kanji" aria-hidden="true">夜</i><span>Grêmio<small>Djamila Ribeiro</small></span></span>
+    <a href="#/" data-r="inicio">Início</a>
+    <a href="#/campeonatos" data-r="campeonatos">Campeonatos</a>
+    <a href="#/ifdelas" data-r="ifdelas">IF Delas</a>
+    <a href="#/relato" data-r="relato">Fazer um relato</a>
+    <a href="#/agenda" data-r="agenda">Agenda</a>
+    <a href="#/monitorias" data-r="monitorias">Monitorias</a>
+    <a href="#/achados" data-r="achados">Achados e perdidos</a>
+    <a href="#/infra" data-r="infra">Infraestrutura</a>
+    <a href="#/sobre" data-r="sobre">Sobre a chapa</a>
+  </nav>
+  <section class="hero" aria-label="Apresentação">
+    <div class="hrow"><span>Feito por Sebastião</span><span data-hoje></span></div>
+    <p class="hvoz" role="img" aria-label="Todas as vozes"><i><b class="hvt">T</b>odas as</i><i>vozes</i></p>
+    <!-- LOCAL DA FOTO: salve o recorte (PNG/WebP com fundo transparente) como img/djamila-recorte.png -->
+    <div class="hslot"><span class="ph" aria-hidden="true"><b>Foto da Djamila</b><small>img/djamila-recorte.png</small></span><img class="hfoto" src="img/djamila-recorte.png" alt="Djamila Ribeiro" fetchpriority="high" onload="this.parentNode.classList.add('ok')" onerror="this.style.display='none'"></div>
+    <div class="hl">
+      <p class="hlead">Tudo que o grêmio está fazendo sai primeiro aqui, do aviso de última hora ao placar do interclasse. E se alguma coisa no campus não estiver certa, este também é o <em class="risco">lugar de contar</em>.</p>
+      <div class="hcta">
+        <a class="btn" href="#/agenda">Ver a agenda</a>
+        <a class="lk" href="#/relato">Fazer um relato</a>
+        
+        <span class="nota" aria-hidden="true"><svg viewBox="0 0 46 30" width="46" height="30"><path d="M43 4C30 3 16 8 9 22m0 0-1-8m1 8 7-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>sem login, sem cadastro</span>
+      </div>
+    </div>
+    <p class="hassina" aria-hidden="true">Djamila Ribeiro</p>
+    <p class="hr">Chapa Djamila Ribeiro</p>
+  </section>
+  <main id="feed" tabindex="-1"></main>
+  <aside class="lado" id="lado" aria-label="Agora no grêmio"></aside>
+  <!-- ===================================================================
+       INÍCIO, parte de baixo: textos que explicam o grêmio.
+       Tudo marcado com CONFIRMAR precisa ser conferido pela chapa antes de publicar.
+       Fotos: salve com estes nomes na pasta img/ (JPG ou WebP, até uns 400 KB cada).
+       Enquanto a foto não existe, aparece um quadro tracejado com o nome do arquivo.
+       =================================================================== -->
+  <div class="casa" id="casa">
+
+    <!-- 1. O que é o grêmio: texto de abertura com capitular e foto ao lado -->
+    <section class="c-quem" aria-labelledby="c-quem-t">
+      <p class="c-chapeu rv-i">Pra quem chegou agora</p>
+      <h2 id="c-quem-t" class="rv-i">O grêmio é <em>a gente</em> organizado.</h2>
+      <div class="c-quem-txt rv-i">
+        <p class="capitular">Grêmio estudantil é a entidade que representa os estudantes dentro da escola. No IFMG Itabirito, o grêmio está em processo eleitoral, e a chapa Djamila Ribeiro é uma das que se apresentam para os estudantes. A proposta é levar as demandas de vocês para a direção, organizar eventos, campeonatos e monitorias, e cuidar para que ninguém fique sem voz aqui dentro.</p>
+        <p>Mesmo quem não está no grêmio pode cobrar, sugerir e ajudar. Este site existe pra isso.</p>
+      </div>
+      <figure class="foto c-quem-foto f-pb rv-i" data-arquivo="img/estudantes-campus.jpg">
+        <span class="q" data-arquivo="img/estudantes-campus.jpg"><img src="img/estudantes-campus.jpg" alt="Prédio do IFMG, campus Itabirito" loading="lazy" onerror="this.parentNode.parentNode.classList.add('sem')"></span>
+        <figcaption>IFMG, campus Itabirito.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 2. Como mandar um relato: passos numerados em linha, com bilhete de privacidade -->
+    <section class="c-passos" aria-labelledby="c-passos-t">
+      <div class="c-passos-cab rv-i">
+        <h2 id="c-passos-t">Como funciona um relato</h2>
+        <p>Viu alguma coisa errada, quer sugerir algo ou precisa de ajuda? O caminho é curto.</p>
+      </div>
+      <ol class="c-passos-lista">
+        <li class="rv-i"><b>1</b><h3>Abra "Fazer um relato"</h3><p>Fica no menu e no botão lá de cima. Não pede login nem cadastro.</p></li>
+        <li class="rv-i"><b>2</b><h3>Comunique-se com a gente</h3><p>Mande relatos, sugestões, dúvidas, reclamações, entre outros. Escolha o assunto e escreva do seu jeito. Foto é opcional.</p></li>
+        <li class="rv-i"><b>3</b><h3>A diretoria certa recebe</h3><p>Só quem cuida daquele assunto lê o relato. Casos de assédio vão direto para a Diretoria da Mulher. <!-- CONFIRMAR fluxo --></p></li>
+        <li class="rv-i"><b>4</b><h3>A gente dá retorno</h3><p>Quando o caso vira ação, o resultado aparece aqui no mural, sem expor ninguém.</p></li>
+      </ol>
+      <aside class="c-bilhete rv-i">
+        <p><strong>Seu nome não aparece.</strong> Você só se identifica se quiser que a gente te procure de volta. <!-- CONFIRMAR: o back end guarda algum dado de quem envia? --></p>
+        <a class="lk" href="#/relato">Fazer um relato agora</a>
+      </aside>
+    </section>
+
+    <!-- 3. Diretorias: índice de jornal, nome grande à esquerda e o que faz à direita -->
+    <section class="c-dir" aria-labelledby="c-dir-t">
+      <h2 id="c-dir-t" class="rv-i">Quem cuida de quê</h2>
+      <dl class="c-dir-lista">
+        <div class="rv-i"><dt>Social</dt><dd>Eventos, Dia D, semanas temáticas e tudo que junta a escola.</dd></div>
+        <div class="rv-i"><dt>Infraestrutura</dt><dd>Bebedouro quebrado, sala sem ventilador, banheiro sem papel. Recebe os relatos e cobra a manutenção.</dd></div>
+        <div class="rv-i"><dt>Tesouraria</dt><dd>Cuida do dinheiro do grêmio e do planejamento financeiro dos eventos e projetos.</dd></div>
+        <div class="rv-i"><dt>Esporte</dt><dd>Interclasse, treinos e jogos contra outros campi. É quem atualiza o placar ao vivo.</dd></div>
+        <div class="rv-i"><dt>Da Mulher</dt><dd>Acolhimento, o projeto IF Delas e os relatos de assédio, sempre tratados com sigilo.</dd></div>
+        <div class="rv-i"><dt>Monitoria</dt><dd>Organiza os horários de monitoria e conecta quem sabe com quem está precisando.</dd></div>
+      </dl>
+    </section>
+
+    <!-- 4. A chapa: mosaico de fotos assimétrico -->
+    <section class="c-chapa" aria-labelledby="c-chapa-t">
+      <div class="c-chapa-txt rv-i">
+        <h2 id="c-chapa-t">Por que Djamila Ribeiro</h2>
+        <p>A chapa leva o nome da filósofa e escritora Djamila Ribeiro, que escreve sobre ouvir quem quase nunca é ouvido. É isso que a gente quer fazer no campus: abrir espaço para todas as vozes.</p>
+        <a class="lk" href="#/sobre">Conheça a chapa</a>
+      </div>
+      <figure class="foto c-m1 f-retrato rv-i" data-arquivo="img/chapa-grupo.jpg"><span class="q" data-arquivo="img/chapa-grupo.jpg"><img src="img/chapa-grupo.jpg" alt="Retrato de Djamila Ribeiro" loading="lazy" onerror="this.parentNode.parentNode.classList.add('sem')"></span><figcaption>Djamila Ribeiro, filósofa e escritora que dá nome à chapa.</figcaption></figure>
+      <figure class="foto c-m2 rv-i" data-arquivo="img/interclasse.jpg"><span class="q" data-arquivo="img/interclasse.jpg"><img src="img/interclasse.jpg" alt="Integrantes da Chapa Djamila Ribeiro reunidos no campus" loading="lazy" onerror="this.parentNode.parentNode.classList.add('sem')"></span><figcaption>Chapa Djamila Ribeiro.</figcaption></figure>
+      <figure class="foto c-m3 f-livro rv-i" data-arquivo="img/sarau.jpg"><span class="q" data-arquivo="img/sarau.jpg"><img src="img/sarau.jpg" alt="Capa do livro Pequeno manual antirracista" loading="lazy" onerror="this.parentNode.parentNode.classList.add('sem')"></span><figcaption>Pequeno manual antirracista, de Djamila Ribeiro.</figcaption></figure>
+    </section>
+
+    <!-- 5. Como participar: chamada grande com três jeitos de ajudar -->
+    <section class="c-part" aria-labelledby="c-part-t">
+      <h2 id="c-part-t" class="rv-i">Quer ajudar? <span>Tem lugar.</span></h2>
+      <div class="c-part-grade">
+        <div class="rv-i"><h3>Participe da eleição</h3><p>O grêmio está em processo eleitoral. Conheça as propostas das chapas e vote. É o primeiro jeito de ter voz aqui.</p></div>
+        <div class="rv-i"><h3>Seja representante de turma</h3><p>Cada turma tem alguém que leva as demandas da sala pro grêmio. Fale com a coordenação ou com a gente.</p></div>
+        <div class="rv-i"><h3>Puxe um projeto</h3><p>Tem uma ideia de evento, campanha ou grupo de estudo? Mande pelo relato como sugestão que a gente ajuda a tirar do papel.</p></div>
+      </div>
+      <span class="c-part-nota" aria-hidden="true">eleição do grêmio chegando!</span>
+    </section>
+
+    <!-- 6. Perguntas frequentes -->
+    <section class="c-faq" aria-labelledby="c-faq-t">
+      <h2 id="c-faq-t" class="rv-i">Perguntas que sempre chegam</h2>
+      <div class="c-faq-lista">
+        <details class="rv-i"><summary>O relato chega na direção com o meu nome?</summary><p>Não. O grêmio leva o problema, não a pessoa. Seu nome só aparece se você escrever e autorizar. <!-- CONFIRMAR --></p></details>
+        <details class="rv-i"><summary>Quanto tempo demora uma resposta?</summary><p>A gente tenta responder em até uma semana. Casos urgentes, como assédio ou risco à segurança, são tratados no mesmo dia. <!-- CONFIRMAR prazos --></p></details>
+        <details class="rv-i"><summary>Como minha turma entra no interclasse?</summary><p>As inscrições abrem aqui no mural e na aba Campeonatos. É só o representante da turma inscrever o time.</p></details>
+        <details class="rv-i"><summary>Perdi uma coisa no campus. E agora?</summary><p>Olhe em Achados e perdidos. Os itens encontrados aparecem lá, com o local onde foram achados.</p></details>
+      </div>
+    </section>
+
+    <!-- 7. Rodapé de jornal -->
+    <footer class="c-rodape">
+      <div class="c-rodape-marca"><span class="marca"><i class="kanji" aria-hidden="true">夜</i><span>Grêmio<small>Djamila Ribeiro</small></span></span><p>Grêmio estudantil do IFMG, campus Itabirito.<br>Feito por estudantes, para estudantes.</p></div>
+      <div><h3>Fale com a gente</h3><p><a href="#/relato">Fazer um relato ou sugestão</a><br>Por enquanto, o contato é por aqui.</p></div>
+      <div><h3>Seções</h3><p><a href="#/agenda">Agenda</a> · <a href="#/campeonatos">Campeonatos</a> · <a href="#/monitorias">Monitorias</a> · <a href="#/achados">Achados e perdidos</a> · <a href="#/ifdelas">IF Delas</a></p></div>
+    </footer>
+  </div>
+</div>
+<nav class="barra" aria-label="Atalhos">
+  <a href="#/" data-r="inicio">Início</a><a href="#/campeonatos" data-r="campeonatos">Jogos</a><a href="#/agenda" data-r="agenda">Agenda</a><a href="#/monitorias" data-r="monitorias">Monitorias</a>
+</nav>
+<dialog id="leitor" class="cut" aria-label="Post"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="esporte.js"></script>
+<script src="secoes.js"></script>
+<script src="app.js"></script>
+<script src="efeitos.js"></script>
+</body>
+</html>
