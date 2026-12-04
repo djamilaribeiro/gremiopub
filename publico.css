@@ -653,7 +653,7 @@ main section h3{font:600 .82rem/1 var(--corpo);letter-spacing:.08em;text-transfo
 .tor-item h3 a::after{content:"";position:absolute;inset:0}
 .tor-st{font-size:.92rem;color:var(--nevoa)}
 .tor-st b{color:var(--ouro);font-weight:700}
-.tor-ver{justify-self:start;margin-top:6px}
+.tor-ver{justify-self:start;margin-top:6px;pointer-events:none}   /* o clique passa para o link do card: "Assistir" abre o campeonato como o resto do card */
 .tor-item:hover h3{color:#fff}
 .tor-item:hover .tor-ver::after{transform:scaleX(1.08) translateY(1px)}
 .tor-item.fim{opacity:.78}
