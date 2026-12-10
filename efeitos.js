@@ -140,7 +140,10 @@
     gfl.fillStyle = fl; gfl.fillRect(0, yH, W, H - yH);
     gfl.fillStyle = glow; gfl.fillRect(0, 0, W, H);
   }
+  /* nas ondas (fora do hero) o fundo desfocado é sempre o mesmo céu: monta uma vez e reaproveita */
+  const [FX, gfx] = mk(); let fxOk = false;
   function size() {
+    fxOk = false;
     dpr = Math.min(devicePixelRatio || 1, 1) * cap;   /* o fundo fica atrás e desfocado: 1 pixel por pixel CSS basta e economiza bateria */
     W = innerWidth; H = innerHeight;
     const w = Math.round(W * dpr), h = Math.round(H * dpr);
@@ -148,6 +151,7 @@
     B1.width = Math.max(1, w >> 1); B1.height = Math.max(1, h >> 1);
     B2.width = Math.max(1, w >> 2); B2.height = Math.max(1, h >> 2);
     B3.width = Math.max(1, w >> 3); B3.height = Math.max(1, h >> 3);
+    FX.width = w; FX.height = h;
     focusY = H * .62;
     build();
   }
@@ -345,12 +349,21 @@
     else strip(A, 1, H * .62, H, H, H, .5);
   }
 
+  const hr = $('.hero');
+  let ultimo = -1e9, passo = 1000 / 61;   /* no máximo ~60 quadros por segundo, mesmo em telas de 120/144 Hz */
+  function loop(now) {
+    if (rm) return;
+    requestAnimationFrame(loop);
+    if (now - ultimo < passo - 2) return;
+    ultimo = now; frame(now);
+  }
   function frame(now) {
     const dt = Math.min(.05, (now - lt) / 1000 || .016); lt = now;
     if (dt > .034) slow++; else slow = Math.max(0, slow - 1);
     if (slow > 45 && cap > .7) { cap = .7; slow = 0; size(); }   /* aparelho lento: fundo em resolução menor (ele já é desfocado) */
+    else if (slow > 45 && passo < 30) { passo = 1000 / 31; slow = 0; }   /* ainda lento: o fundo anda a 30 quadros, sem pesar no resto */
     const t = rm ? 0 : now / 1000;
-    const hr = $('.hero'), r = hr && hr.getBoundingClientRect();
+    const r = hr && hr.getBoundingClientRect();
     const alvo = r && r.height > 0 ? cl((r.bottom - H * .2) / (H * .5), 0, 1) : 0;
     hx += (alvo - hx) * (1 - EXP(-dt * 5)); if (ABS(alvo - hx) < .004) hx = alvo;
     const fora = hx < .4; if (fora !== root.classList.contains('fora')) root.classList.toggle('fora', fora);   /* liga o véu de leitura do CSS */
@@ -365,14 +378,14 @@
     travel += (rm ? 0 : dt * .32) + scrollV * .0035;
     if (on && r && r.bottom > 0) focusY += (cl(my, H * .5, H * .95) - focusY) * (1 - EXP(-dt * 3)); else focusY += (H * .62 - focusY) * (1 - EXP(-dt * 1.5));
 
-    ga.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ga.globalAlpha = 1; ga.drawImage(SK, 0, 0, W, H);
+    if (hx > 0 || !fxOk) { ga.setTransform(dpr, 0, 0, dpr, 0, 0); ga.globalAlpha = 1; ga.drawImage(SK, 0, 0, W, H); }
     if (hx > 0) drawHive(t, hx, dt);
     wavesA = 0; if (hx < 1) drawWaves(t, 1 - hx);
-    compose(hx > .5);
+    if (hx > 0) { compose(hx > .5); fxOk = false; }
+    else if (fxOk) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(FX, 0, 0); }
+    else { compose(false); gfx.drawImage(cv, 0, 0); fxOk = true; }
     /* as ondas entram por cima do fundo já desfocado: o desfoque delas é feito na própria linha (mais longe = mais larga e mais apagada) */
     if (wavesA > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = wavesA * .85; g.filter = `blur(${(1.3 * dpr).toFixed(1)}px)`; g.drawImage(Lc, 0, 0); g.filter = 'none'; g.globalAlpha = 1; }   /* leve desfoque: as ondas nunca brigam com o texto */
-    if (!rm) requestAnimationFrame(frame);
   }
 
   let rt;
@@ -382,5 +395,9 @@
   });
   size(); lt = performance.now();
   if (rm) { frame(lt); addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true }); }
-  else requestAnimationFrame(frame);
+  else requestAnimationFrame(loop);
 })();
+
+/* guarda fontes e fotos no aparelho para a próxima visita (ver sw.js). Só no site publicado (https):
+   no computador do Tião (arquivo local ou localhost) não liga, para a edição ao vivo continuar aparecendo na hora. */
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
