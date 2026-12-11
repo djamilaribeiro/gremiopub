@@ -508,7 +508,7 @@ window.MONTAR = window.MONTAR || {};
         <section aria-labelledby="h-sobd"><h2 id="h-sobd">Como a chapa se organiza</h2>
           <dl class="c-dir-lista sob-dir">${DIRS.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}</dl></section>
         <section aria-labelledby="h-sobi"><h2 id="h-sobi">Quem está na chapa</h2>
-          <!-- Fotos: img/chapa-1.jpg (Sofia) até img/chapa-12.jpg (Lara), na ordem da lista CHAPA (retrato, até uns 300 KB). -->
+          <!-- Fotos: img/chapa-1.jpg (Sofia) até img/chapa-12.jpg (Lara), na ordem da lista CHAPA (retrato 3:4, 600x800, já sem EXIF). -->
           <div class="sob-gente" id="sobGente">${gente(CHAPA)}</div></section>
         <section aria-labelledby="h-sobs"><h2 id="h-sobs">Sobre este site</h2>
           <div class="sob-site"><p>Não pede login nem cadastro. Relatos para a Diretoria da Mulher são sigilosos: só ela lê, e quem envia acompanha a resposta com um protocolo, sem se identificar.</p>
