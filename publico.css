@@ -49,6 +49,16 @@ img{max-width:100%}
 /* marca: o punho erguido (luta antirracista), carimbado em dourado; desenho em img/punho.svg */
 .kanji{display:inline-block;flex:none;width:24px;height:30px;font-style:normal;color:var(--ouro);background:currentColor;-webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='4 3.5 24 32' fill='%23F4B315'><mask id='pm'><g fill='%23fff'><rect x='6' y='6.4' width='5.4' height='13' rx='2.6'/><rect x='11' y='4.2' width='5.4' height='14' rx='2.6'/><rect x='16' y='4.8' width='5.4' height='14' rx='2.6'/><rect x='21' y='6.6' width='5' height='13' rx='2.5'/><path d='M6 14h20v8.2c0 3-1.3 5.2-3.2 6.4V40H10.6V28.4C7.8 27 6 24.6 6 21.6z'/></g><g fill='none' stroke='%23000' stroke-width='.9' stroke-linecap='round'><path d='M11.2 9.2v6M16.2 7.4v7.2M21.2 8.8v6'/><path d='M5 15.1h13.7c1.7 0 2.9 1.1 2.9 2.6s-1.2 2.6-2.9 2.6H9.6'/></g></mask><rect x='4' y='3' width='24' height='33' mask='url(%23pm)'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='4 3.5 24 32' fill='%23F4B315'><mask id='pm'><g fill='%23fff'><rect x='6' y='6.4' width='5.4' height='13' rx='2.6'/><rect x='11' y='4.2' width='5.4' height='14' rx='2.6'/><rect x='16' y='4.8' width='5.4' height='14' rx='2.6'/><rect x='21' y='6.6' width='5' height='13' rx='2.5'/><path d='M6 14h20v8.2c0 3-1.3 5.2-3.2 6.4V40H10.6V28.4C7.8 27 6 24.6 6 21.6z'/></g><g fill='none' stroke='%23000' stroke-width='.9' stroke-linecap='round'><path d='M11.2 9.2v6M16.2 7.4v7.2M21.2 8.8v6'/><path d='M5 15.1h13.7c1.7 0 2.9 1.1 2.9 2.6s-1.2 2.6-2.9 2.6H9.6'/></g></mask><rect x='4' y='3' width='24' height='33' mask='url(%23pm)'/></svg>") center/contain no-repeat;translate:0 -2px;transform-origin:50% 85%;transition:rotate .7s var(--ease),color .3s}
 .marca:hover .kanji{rotate:-8deg;color:#FFD25A}
+/* topo e menu: só a escrita; cada clique faz ela acender em dourado (o segredo dos 67 cliques mora aqui, segredo.js) */
+.escrita{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;transition:color .3s,text-shadow .3s}
+.escrita:hover{color:#FFE7B0}
+.escrita.brilha{animation:brilho .9s var(--ease)}
+@keyframes brilho{
+  0%{color:#FFF3D0;text-shadow:0 0 6px #FFD25A,0 0 18px #F4B315,0 0 38px rgba(244,131,21,.75)}
+  100%{color:var(--marfim);text-shadow:0 0 0 transparent}
+}
+.escrita.brilha small{animation:brilho-s .9s var(--ease)}
+@keyframes brilho-s{0%{color:#F4D58A;text-shadow:0 0 10px rgba(244,179,21,.6)}100%{color:var(--nevoa);text-shadow:none}}
 
 /* aviso: tira de fita amarela colada no topo */
 .aviso{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--ouro);color:var(--noite);padding:10px var(--pad)}

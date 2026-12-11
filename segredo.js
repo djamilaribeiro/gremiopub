@@ -1,4 +1,4 @@
-/* Segredo: 67 cliques no punho do canto superior esquerdo abrem uma foto num fundo 100% preto.
+/* Segredo: 67 cliques na escrita "Grêmio" do canto superior esquerdo abrem uma foto num fundo 100% preto.
    A foto fica em img/segredo.jpg (também aceita .jpeg, .png ou .webp com o mesmo nome).
    Fecha com um clique/toque em qualquer lugar ou com Esc. */
 (() => {
@@ -32,9 +32,12 @@
     aberto = tela;
   }
 
-  /* só o punho do topo (celular) e o do menu lateral (computador); o do rodapé não conta */
-  document.querySelectorAll('.topo .kanji, .menu .kanji').forEach(p => {
-    p.style.touchAction = 'manipulation';   /* toques rápidos no celular não viram zoom */
-    p.addEventListener('click', () => { if (++n >= ALVO) { n = 0; abrir(); } });
+  /* só a escrita do topo (celular) e a do menu (computador); cada clique faz ela brilhar */
+  document.querySelectorAll('.topo .escrita, .menu .escrita').forEach(p => {
+    p.addEventListener('click', () => {
+      p.classList.remove('brilha'); void p.offsetWidth; p.classList.add('brilha');   /* reinicia o brilho a cada clique */
+      if (++n >= ALVO) { n = 0; abrir(); }
+    });
+    p.addEventListener('animationend', e => { if (e.target === p) p.classList.remove('brilha'); });
   });
 })();
