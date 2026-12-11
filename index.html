@@ -19,7 +19,7 @@
 <link rel="preload" href="fonts/mrs-saint-delafield-1de219.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pinyon-script-cfbbdd.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-dab710.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/djamila-recorte.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/djamila-recorte-720.webp 720w, img/djamila-recorte-900.webp 900w, img/djamila-recorte.webp 1200w" imagesizes="(max-width: 700px) 60vw, (max-width: 1200px) 44vw, 540px" fetchpriority="high">
 <link rel="stylesheet" href="fontes.css">
 <link rel="stylesheet" href="publico.css">
 </head>
@@ -50,8 +50,10 @@
   <section class="hero" aria-label="Apresentação">
     <div class="hrow"><span>Feito por Sebastião</span><span data-hoje></span></div>
     <p class="hvoz" role="img" aria-label="Todas as vozes"><i><b class="hvt">T</b>odas as</i><i>vozes</i></p>
-    <!-- LOCAL DA FOTO: salve o recorte (PNG/WebP com fundo transparente) como img/djamila-recorte.png -->
-    <div class="hslot"><span class="ph" aria-hidden="true"><b>Foto da Djamila</b><small>img/djamila-recorte.png</small></span><picture><source srcset="img/djamila-recorte.webp" type="image/webp"><img class="hfoto" src="img/djamila-recorte.png" alt="Djamila Ribeiro" fetchpriority="high" onload="this.closest('.hslot').classList.add('ok')" onerror="this.style.display='none'"></picture></div>
+    <!-- LOCAL DA FOTO: salve o recorte (PNG com fundo transparente) como img/djamila-recorte.png e gere também as versões leves
+         em WebP com 720, 900 e 1200 px de largura: img/djamila-recorte-720.webp, img/djamila-recorte-900.webp e img/djamila-recorte.webp.
+         O navegador escolhe a menor que fica nítida na tela (celular baixa a de 720). -->
+    <div class="hslot"><span class="ph" aria-hidden="true"><b>Foto da Djamila</b><small>img/djamila-recorte.png</small></span><picture><source srcset="img/djamila-recorte-720.webp 720w, img/djamila-recorte-900.webp 900w, img/djamila-recorte.webp 1200w" sizes="(max-width: 700px) 60vw, (max-width: 1200px) 44vw, 540px" type="image/webp"><img class="hfoto" src="img/djamila-recorte.png" alt="Djamila Ribeiro" width="1200" height="1800" fetchpriority="high" onload="this.closest('.hslot').classList.add('ok')" onerror="this.style.display='none'"></picture></div>
     <div class="hl">
       <p class="hlead">Tudo que o grêmio está fazendo sai primeiro aqui, do aviso de última hora ao placar do interclasse. E se alguma coisa no campus não estiver certa, este também é o <em class="risco">lugar de contar</em>.</p>
       <div class="hcta">
